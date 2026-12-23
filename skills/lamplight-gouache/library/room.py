@@ -1,5 +1,7 @@
 """The log hut: walls, window, clutter, floor, chairs, lamp, crate. LX,LY is the lamp. WIN is the window rectangle for rain."""
 from art import *
+import air as A
+from light import part, occlude, contact, silhouette
 W1=[C('#120e16'),C('#241a20'),C('#43291f'),C('#77482a'),C('#b87a42')]
 LX,LY=940,150
 def lamp(x,y): d=math.hypot((x-LX),(y-LY-60)*1.1); return max(0,1.02-d/900)
@@ -78,3 +80,11 @@ def crate(c):
 def biscuits(c,x=968,y=832):
     fill(c,[(x-36,y-2),(x-40,y-44),(x-20,y-50),(x+22,y-46),(x+38,y-2)],C('#b8402f'),.4); c.set_source_rgba(*C('#f3dcae')); c.rectangle(x-34,y-32,66,17); c.fill(); c.select_font_face('DejaVu Serif',0,1); c.set_font_size(11.5); c.set_source_rgba(*C('#5a1f18')); c.move_to(x-31,y-19); c.show_text('BISCUITS'); line(c,[(x-40,y-44),(x-20,y-50),(x+22,y-46)],C('#ffb49a',.8),2.5)
 def mug2(c,x=884,y=832): c.set_source(lin(x-22,0,x+22,0,[(0,C('#b9c4c0')),(.5,C('#f3efe0')),(1,C('#8a8f90'))])); c.rectangle(x-22,y-44,44,44); c.fill(); line(c,[(x-22,y-34),(x-38,y-26),(x-22,y-12)],C('#a9b0ae'),5); line(c,[(x-22,y-44),(x+22,y-44)],C('#26465a'),3.5)
+
+# ---- lit versions
+def lit_wall(c): room(c)
+def lit_front(c):
+    part(c,winframe,r=9,bump=.7,amt=.6,cast=(16,10,.75)); part(c,clutter,r=7,bump=.3,amt=.55,cast=(18,12,.7)); floor(c)
+    A.pool(c,940,1040,620,58,'#ff9a48',.30); A.pool(c,935,470,520,330,'#ff9a48',.10); A.corners(c,0,0,1920,1080,k=.46)
+    x,y,w,h=WIN; A.shaft(c,[(x,y+h+36),(x+w,y+h+36),(x+w+90,y+h+190),(x-90,y+h+190)],'#7fb7c4',.055)      # cold light sliding off the sill
+def lit_table(c): contact(c,930,1002,120,.8); part(c,crate,r=10,bump=.6,cast=None); occlude(c,[(846,853),(1014,853)],9,.7); contact(c,884,832,30,.7,.18); part(c,mug2,r=18,bump=0,cast=(14,7,.6)); contact(c,968,832,44,.7,.16); part(c,biscuits,r=12,bump=.2,cast=(12,7,.6))
