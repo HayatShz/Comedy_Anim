@@ -34,3 +34,29 @@ A Claude skill for writing and directing deadpan mockumentary comedy: a confiden
 ## Credit
 
 The method comes from an analysis of Diane Morgan's Philomena Cunk and of interviews with the show's writers. All example jokes here are original. This project is not affiliated with the show, the BBC or Netflix.
+
+---
+
+# lamplight-gouache
+
+A Claude skill for making 2D animated films that look hand-painted: dry-brush gouache, hair-by-hair fur, one warm lamp against a cold rainy night, and quiet deadpan acting with lip-sync. Everything is drawn in code, with no paid tools.
+
+![Lamplight Gouache style](skills/lamplight-gouache/assets/style-target.jpg)
+
+| Folder | Covers |
+| --- | --- |
+| `SKILL.md` | Ten style rules, workflow, common failures |
+| `references/` | The look, drawing, acting, voices and sound |
+| `scripts/` | Brushes, animation engine, renderer, lip-sync, sound mix |
+| `library/` | Ready-made characters, sets and cutaway drawings |
+| `starter/` | A working short film to copy |
+
+**Install:** same steps as above, using the `lamplight-gouache` folder.
+
+**Needs:** Python with `pycairo numpy opencv-python-headless scipy soundfile`, plus ffmpeg.
+
+**Try it:**
+
+> Make a 20-second Lamplight Gouache scene where Noura interviews a lighthouse keeper.
+
+Bundled fonts are Anton, Caveat and Special Elite. Their licences are in `skills/lamplight-gouache/assets/`.
