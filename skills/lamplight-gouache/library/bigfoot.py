@@ -1,5 +1,7 @@
 """Bigfoot, seated, facing left, about (1300,560). body/legs/head are hair-by-hair fur: cache them. live() is the moving face."""
 from art import *
+import features as F
+from light import part as litpart, occlude
 FUR=[C('#1a1220'),C('#32202a'),C('#5a3224'),C('#8a4e2b'),C('#c47c3f'),C('#f6bd72')]
 SK=[C('#2b1c24'),C('#4a3133'),C('#7a5347'),C('#a87a60'),C('#d8a882')]
 LAMP=(940,190)
@@ -84,14 +86,12 @@ def live(c,p):
         rad(c,0,0,46,[(0,(*SK[0][:3],.62)),(.6,(*SK[0][:3],.34)),(1,(*SK[0][:3],0))],.8)
         lid=1-(1-p.get('lid',.26))*(1-p.get('blink',0)); low=p.get('low',.12); H=19
         E=[(-25,3),(-14,-13),(2,-17),(17,-12),(25,2),(15,13),(0,16),(-15,12)]
-        c.save(); smooth(c,E,True,.95); c.clip(); c.set_source(lin(0,-18,0,16,[(0,C('#a98f80')),(.45,C('#f3e4cf')),(1,C('#e3cdb6'))])); c.paint()
-        ix,iy=lx*9-1,ly*7; rad(c,ix,iy,14.5,[(0,C('#1a0d08')),(.42,C('#23110a')),(.5,C('#6a3a17')),(.86,C('#a8662a')),(1,C('#3a1d0e'))])
-        c.set_source_rgba(1,.96,.86,.96); c.arc(ix-5,iy-6,4.1,0,TAU); c.fill(); c.set_source_rgba(1,.8,.55,.5); c.arc(ix+5,iy+5,2.2,0,TAU); c.fill()
+        c.save(); smooth(c,E,True,.95); c.clip(); F.eyeball(c,26,18,-1); ix,iy=lx*9-1,ly*7; F.iris(c,ix,iy,14.8,(C('#2a130a'),C('#8f5423'),C('#e8a24e')),-1,wet=p.get('wet',0))
         w=p.get('wet',0)
         if w>0: c.set_source_rgba(1,.97,.9,.75*w); c.rectangle(-26,11-3*w,52,8); c.fill()
         # lids
-        yl=-19+lid*36; c.move_to(-34,-34); c.line_to(34,-34); c.line_to(34,yl+3); c.curve_to(16,yl-5+lid*4,-14,yl-7+lid*4,-34,yl+5); c.close_path(); c.set_source(lin(0,-24,0,yl+3,[(0,SK[1]),(.7,mix(SK[2],SK[3],.35)),(1,SK[1])])); c.fill()
-        yb=18-low*16; c.move_to(-34,34); c.line_to(34,34); c.line_to(34,yb-2); c.curve_to(14,yb+3,-14,yb+3,-34,yb-2); c.close_path(); c.set_source_rgba(*mix(SK[2],SK[1],.3)); c.fill()
+        yl=-19+lid*36; F.lid_shadow(c,34,yl,15); c.move_to(-34,-34); c.line_to(34,-34); c.line_to(34,yl+3); c.curve_to(16,yl-5+lid*4,-14,yl-7+lid*4,-34,yl+5); c.close_path(); c.set_source(lin(0,-24,0,yl+3,[(0,SK[1]),(.7,mix(SK[2],SK[3],.35)),(1,SK[1])])); c.fill()
+        yb=18-low*16; F.wetline(c,26,yb,.34+.4*p.get('wet',0)); c.move_to(-34,34); c.line_to(34,34); c.line_to(34,yb-2); c.curve_to(14,yb+3,-14,yb+3,-34,yb-2); c.close_path(); c.set_source_rgba(*mix(SK[2],SK[1],.3)); c.fill()
         c.restore()
         taper(c,[(-27,5+lid*4),(-14,yl-5+lid*4),(4,yl-6+lid*4),(19,yl-1+lid*2),(28,4+lid*3)],C('#160c10'),2,2,mid=5.4)
         line(c,[(-22,13),(-4,19),(18,15)],(*SK[0][:3],.55),2); line(c,[(-24,24),(-4,31),(22,25)],(*SK[0][:3],.42),2.6); line(c,[(-18,33),(0,39),(20,33)],(*SK[0][:3],.25),2)
@@ -116,6 +116,7 @@ def live(c,p):
     fill(c,N,SK[2],.9); c.save(); smooth(c,N,True,.9); c.clip(); rad(c,-14,-8,44,[(0,(*SK[4][:3],.85)),(1,(*SK[4][:3],0))]); rad(c,30,24,40,[(0,(*SK[0][:3],.6)),(1,(*SK[0][:3],0))]); c.restore()
     for s in (-1,1): c.save(); c.translate(s*19,16); c.scale(1+fl*.2,.62); c.arc(0,0,9.5,0,TAU); c.set_source_rgba(*C('#140a0e')); c.fill(); c.restore()
     line(c,[(-40,20),(-24,29),(0,25),(24,29),(40,18)],(*SK[0][:3],.6),2.4); c.restore()
+    F.nose_shadow(c,[(1284+T*1.2,262+ny),(1290+T*1.2,286+ny),(1306+T*1.2,308+ny),(1304+T*1.2,326+ny)],SK[0],.42,16); F.cheek(c,1268+T,340+ny,34,SK[0],.34)
     # muzzle lines
     line(c,[(1212+T,300),(1192+T*.6,330),(1196+T*.6,356)],(*SK[0][:3],.35),3); line(c,[(1314+T,300),(1338+T*.6,330),(1334+T*.6,356)],(*SK[0][:3],.35),3)
     # mouth
@@ -130,3 +131,11 @@ def live(c,p):
     taper(c,top,C('#2a1418'),2.4,2.4,mid=5); 
     lowl=[(-W*.6,h*.72+9+q),(0,h*.86+13+q),(W*.6,h*.72+9+q)]; line(c,lowl,(*SK[4][:3],.35),6); line(c,[(x,y+7) for x,y in lowl],(*SK[0][:3],.35),2.5)
     c.restore(); c.restore()
+
+# ---- lit versions
+FACE_BUMPS=[(1222,252,34,24,-8),(1312,250,34,24,-8),(1204,318,28,26,7),(1336,316,28,26,6),(1266,214,74,15,8),(1264,372,40,16,5)]
+def lit_body(c):
+    litpart(c,body,r=170,bump=.8); litpart(c,armB,r=78,bump=.8,cast=(22,18,.6)); litpart(c,armF,r=78,bump=.8,cast=(26,18,.6)); litpart(c,legs,r=74,bump=.8,cast=(30,22,.7))
+def lit_feet(c,curl=0): [litpart(c,lambda q,x=x,y=y:foot(q,x,y,curl=curl),r=30,bump=.2,skin=.6,cast=(12,8,.6)) for x,y in ((1120,1000),(1470,1004))]
+def lit_hands(c): litpart(c,lambda q:hand(q,1350,772,1.2,1,.05),r=22,bump=.4,skin=.5,cast=(26,14,.65)); litpart(c,lambda q:hand(q,1270,790,1.2,-1,-.1),r=22,bump=.4,skin=.5,cast=(18,10,.6))
+def lit_head(c): litpart(c,head,r=112,bump=.8,cast=(40,26,.7)); litpart(c,face,r=64,bump=.3,skin=.6,bumps=FACE_BUMPS); litpart(c,beard,r=38,bump=.8,cast=(14,10,.5))

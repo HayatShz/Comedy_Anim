@@ -1,5 +1,7 @@
 """Noura, seated, facing right. Head centre (604,455). Static parts are painted once; live() is redrawn every frame."""
 from art import *
+import features as F
+from light import part, occlude
 SKN=[C('#4a2720'),C('#8a5038'),C('#c07d55'),C('#e0a377'),C('#f6c79a')]
 HJ=[C('#24101f'),C('#45193a'),C('#6e2a58'),C('#99437a'),C('#c96f9d')]
 AB=[C('#0c0a12'),C('#15121d'),C('#211c2b'),C('#342c3d'),C('#57474f')]
@@ -56,17 +58,16 @@ def face(c):
     rad(c,556,480,46,[(0,(*SKN[0][:3],.42)),(1,(*SKN[0][:3],0))],1.8); rad(c,600,386,60,[(0,(*SKN[0][:3],.5)),(1,(*SKN[0][:3],0))],.4)
     rad(c,646,476,30,[(0,C('#e8805f',.34)),(1,C('#e8805f',0))]); rad(c,575,484,30,[(0,C('#c4573f',.28)),(1,C('#c4573f',0))]); rad(c,640,430,40,[(0,(*SKN[4][:3],.4)),(1,(*SKN[4][:3],0))]); rad(c,606,534,36,[(0,(*SKN[1][:3],.4)),(1,(*SKN[1][:3],0))],.5)
     c.restore(); rim(c,[(654,412),(662,446),(659,486),(646,518)],C('#ffd9a8'),2.6,.75)
-def live(c,p,pal=SKN,hair='#1d1011',mole=True,lips=('#9c4f45','#6e2f2d')):
+def live(c,p,pal=SKN,hair='#1d1011',mole=True,lips=('#9c4f45','#6e2f2d'),eye=('#4e2a14','#a8662c')):
     """moving part of a human face, drawn around (604,455). Reuse for any human: pass a skin ramp, brow colour and lip colours."""
     lx,ly=p.get('look',(0,0)); T=p.get('turn',0)*5; ny=p.get('nod',0)*4
     for k,(ex,ey,s) in enumerate([(585,447,.94),(634,446,.88)]):
         c.save(); c.translate(ex+T,ey+ny); c.scale(s,s)
         rad(c,0,1,23,[(0,(*pal[0][:3],.34)),(.6,(*pal[0][:3],.18)),(1,(*pal[0][:3],0))],.8)
         lid=1-(1-p.get('lid',.34))*(1-p.get('blink',0)); low=p.get('low',.1); E=[(-16,2),(-9,-7),(1,-9.5),(11,-6.5),(17,1),(9,7),(-1,8.5),(-10,6.5)]
-        c.save(); smooth(c,E,True,.95); c.clip(); c.set_source(lin(0,-10,0,9,[(0,C('#b09a8c')),(.4,C('#f6ebdc')),(1,C('#e9d8c6'))])); c.paint()
-        ix,iy=lx*6+.5,ly*4; rad(c,ix,iy,7.7,[(0,C('#0c0605')),(.45,C('#140a07')),(.55,C('#3c2010')),(.9,C('#5e3519')),(1,C('#1d0f08'))]); c.set_source_rgba(1,.97,.9,.95); c.arc(ix+2.6,iy-3.1,2,0,TAU); c.fill()
-        yl=-10+lid*19; c.move_to(-22,-20); c.line_to(22,-20); c.line_to(22,yl+2); c.curve_to(9,yl-3+lid*2,-8,yl-3+lid*2,-22,yl+2.5); c.close_path(); c.set_source(lin(0,-12,0,yl+2,[(0,pal[1]),(.8,mix(pal[2],pal[1],.3)),(1,pal[0])])); c.fill()
-        yb=9.5-low*8; c.move_to(-22,20); c.line_to(22,20); c.line_to(22,yb-1); c.curve_to(8,yb+1.5,-8,yb+1.5,-22,yb-1); c.close_path(); c.set_source_rgba(*mix(pal[2],pal[1],.35)); c.fill(); c.restore()
+        c.save(); smooth(c,E,True,.95); c.clip(); F.eyeball(c,17,10,1); ix,iy=lx*6+.5,ly*4; F.iris(c,ix,iy,8.0,(C('#1a0c08'),C(eye[0]),C(eye[1])),1)
+        yl=-10+lid*19; F.lid_shadow(c,22,yl,8.5); c.move_to(-22,-20); c.line_to(22,-20); c.line_to(22,yl+2); c.curve_to(9,yl-3+lid*2,-8,yl-3+lid*2,-22,yl+2.5); c.close_path(); c.set_source(lin(0,-12,0,yl+2,[(0,pal[1]),(.8,mix(pal[2],pal[1],.3)),(1,pal[0])])); c.fill()
+        yb=9.5-low*8; F.wetline(c,16,yb,.32); c.move_to(-22,20); c.line_to(22,20); c.line_to(22,yb-1); c.curve_to(8,yb+1.5,-8,yb+1.5,-22,yb-1); c.close_path(); c.set_source_rgba(*mix(pal[2],pal[1],.35)); c.fill(); c.restore()
         taper(c,[(-18,3+lid*2),(-8,yl-2+lid*2),(2,yl-2.6+lid*2),(11,yl-1+lid*1.4),(19,1+lid*2.4)],C('#1a0c0b'),1,1.4,mid=3.6)
         o=1 if k else -1; taper(c,[(17*o,1+lid*2),(21*o,-1.5+lid*2)],C('#1a0c0b'),1.8,.3)
         line(c,[(-13,-13.5),(0,-15.5),(13,-12.5)],(*pal[0][:3],.45),1.3); line(c,[(-13,12),(0,15),(12,12)],(*pal[0][:3],.34),1.5)
@@ -77,7 +78,7 @@ def live(c,p,pal=SKN,hair='#1d1011',mole=True,lips=('#9c4f45','#6e2f2d')):
         for j in range(12):
             t=j/12; i=min(int(t*3),2); g=t*3-i; X=q[i][0]*(1-g)+q[i+1][0]*g; Y=q[i][1]*(1-g)+q[i+1][1]*g; taper(c,[(X,Y+2),(X-inn*4,Y-3.4)],mix(C(hair,.8),(1,1,1,.8),.12),1.3,.2)
     # nose, bridge lit from the right
-    c.save(); c.translate(T*1.3,ny); taper(c,[(604,440),(607,462),(603,478),(600,486)],(*pal[0][:3],.42),.6,1,mid=3.2); rad(c,617,482,14,[(0,(*pal[4][:3],.6)),(1,(*pal[4][:3],0))])
+    c.save(); c.translate(T*1.3,ny); F.nose_shadow(c,[(601,444),(602,462),(596,478),(597,490)],pal[0],.40,8); F.cheek(c,611,505,7,pal[0],.30); taper(c,[(604,440),(607,462),(603,478),(600,486)],(*pal[0][:3],.42),.6,1,mid=3.2); rad(c,617,482,14,[(0,(*pal[4][:3],.6)),(1,(*pal[4][:3],0))])
     taper(c,[(598,486),(602,492),(611,493),(618,496),(626,491),(628,485)],(*pal[0][:3],.78),.8,.8,mid=2.8); c.set_source_rgba(*pal[0][:3],.75); c.save(); c.translate(606,491.5); c.scale(1,.5); c.arc(0,0,3.4,0,TAU); c.restore(); c.fill(); c.save(); c.translate(621,491); c.scale(1,.5); c.arc(0,0,3,0,TAU); c.restore(); c.fill(); rad(c,618,470,7,[(0,C('#ffe3bd',.6)),(1,C('#ffe3bd',0))],1.8); c.restore()
     line(c,[(590+T,492+ny),(584+T,503+ny)],(*pal[0][:3],.24),2); line(c,[(638+T,491+ny),(643+T,502+ny)],(*pal[0][:3],.2),2)
     if mole: c.set_source_rgba(*C('#3b1c17',.85)); c.arc(644+T*.8,500+ny,1.9,0,TAU); c.fill()
@@ -90,7 +91,7 @@ def live(c,p,pal=SKN,hair='#1d1011',mole=True,lips=('#9c4f45','#6e2f2d')):
         if mo>.15: fill(c,[(-W*.7,-h*.4),(W*.7,-h*.4),(W*.6,0),(0,h*.07),(-W*.6,0)],C('#f4eadb'),.5)
         c.restore()
     fill(c,up+[(W*.5,-h*.2+.3),(0,-h*.2+.6),(-W*.5,-h*.2+.3)],LD,.8)
-    fill(c,[(-W*.86,cy+h*.2),(-W*.45,h*.62+.4),(0,h*.78+.2),(W*.45,h*.62+.4),(W*.86,cy+h*.2),(W*.45,h*.66+4.4),(0,h*.8+5.8),(-W*.45,h*.66+4.4)],LPc,.8); rad(c,W*.12,h*.8+3,7,[(0,C('#e9a08c',.55)),(1,C('#e9a08c',0))],.4)
+    fill(c,[(-W*.86,cy+h*.2),(-W*.45,h*.62+.4),(0,h*.78+.2),(W*.45,h*.62+.4),(W*.86,cy+h*.2),(W*.45,h*.66+4.4),(0,h*.8+5.8),(-W*.45,h*.66+4.4)],LPc,.8); rad(c,W*.18,h*.8+3,7,[(0,C('#ffd0b8',.72)),(1,C('#ffd0b8',0))],.34); rad(c,0,h*.8+10.5,13,[(0,(*pal[0][:3],.34)),(1,(*pal[0][:3],0))],.34); [line(c,[(q*2.6,-9.5-h*.2),(q*3.2,-5.2-h*.24)],(*pal[0][:3],.22),1.5) for q in (-1,1)]; line(c,[(3.4,-9.2-h*.2),(4.2,-5.4-h*.24)],(*pal[4][:3],.45),1.1)
     taper(c,[(-W-1.5,cy+.6),(-W*.4,-h*.1+.4 if mo<.05 else cy),(W*.4,-h*.1+.4 if mo<.05 else cy),(W+1.5,cy+.6)] if mo<.05 else [(-W-1.5,cy+.6),(-W+1,cy)],C('#3d1518'),1.2,1.2,mid=2)
     line(c,[(-W-2,cy),(-W-4,cy+3)],(*pal[0][:3],.35),1.4); line(c,[(W+2,cy),(W+4,cy+3)],(*pal[0][:3],.35),1.4); line(c,[(-8,h*.8+10),(0,h*.8+11.5),(8,h*.8+10)],(*pal[0][:3],.25),2)
     c.restore()
@@ -123,3 +124,12 @@ def notes(c,x,y,rot=0,s=1,title=True):
     c.set_source(lin(-60,-60,60,70,[(0,C('#fff6e2')),(1,C('#d9c8aa'))])); c.rectangle(-54,-62,108,136); c.fill()
     for i in range(10): c.set_source_rgba(*C('#51443f',.5)); c.rectangle(-44,-40+i*11,(82,70,86,60,78,84,50,80,66,40)[i],2.6); c.fill()
     c.set_source_rgba(*C('#b5382f',.8)); c.set_line_width(2.4); c.rectangle(6,-58,42,14); c.stroke(); c.restore()
+
+# ---- lit versions: use these in films. Each is one still layer; live(c,p) goes on top of lit_head.
+FACE_BUMPS=[(643,478,20,15,5),(574,484,19,15,4.5),(585,447,17,11,-4.5),(634,446,16,10,-4.5),(604,410,34,14,3.5),(606,530,15,9,4),(613,470,8,26,5)]   # cheeks, sockets, forehead, chin, bridge
+def lit_body(c):
+    part(c,skirt,r=70,bump=.45); part(c,torso,r=95,bump=.45,cast=(16,12,.55)); occlude(c,[(470,850),(560,880),(700,868)],18,.45); part(c,bag,r=22,bump=.6,cast=(12,8,.6))
+def lit_arms(c):
+    part(c,lambda q:notes(q,700,770,.12,.95),r=5,bump=0,amt=.6,cast=(16,9,.65)); part(c,lambda q:arm(q,(470,680),(500,820),(640,808),seed=51,rl=False),r=38,bump=.45,cast=(14,10,.5),fade=(474,672,480,752)); part(c,lambda q:hand(q,654,808,0,1.05),r=11,bump=.2,skin=.7,cast=(9,5,.6))
+    part(c,lambda q:arm(q,(712,672),(796,790),(760,830),(66,58,46),seed=52),r=36,bump=.45,cast=(16,12,.5),fade=(706,662,736,722)); part(c,lambda q:hand(q,752,834,2.6,1.0,'rest',-1),r=11,bump=.2,skin=.7,cast=(9,5,.6))
+def lit_head(c): part(c,hijab,r=62,bump=.5,cast=(26,15,.62)); part(c,face,r=46,bump=.2,skin=1,inset=(9,8,.72),bumps=FACE_BUMPS)
