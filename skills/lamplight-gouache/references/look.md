@@ -41,7 +41,9 @@ Turn `ang` to follow the material: along the grain, down the cloth, around the c
 
 The light function returns 0 to 1 for a point. Use a rounded form lit from the lamp (`ball` in `bigfoot.py`, `lit` in `keeper.py`). Side facing the lamp about .8, far side about .15.
 
-Finish order for a character: gouache or fur, folds (dark line plus a light line beside it), shadow glazes with `rad`, warm rim on the lamp side.
+This baked-in light is only a gentle guide for the strokes. Real volume and shadow come from `part` afterwards (see `shading.md`).
+
+Finish order for a character: gouache or fur, folds (dark line plus a light line beside it), then `part` with its cast shadow, then the live face.
 
 ## Lenses
 
