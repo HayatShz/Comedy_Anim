@@ -14,26 +14,41 @@ Look at `assets/style-target.jpg` before drawing anything. That is the standard 
 1. **One warm light, cold everywhere else.** Lamp amber on skin, wood and fur; teal, plum or blue-green beyond the window. Contrast of temperature gives the picture its glow, so don't add a second warm source.
 2. **Paint, never flat fill.** Large shapes are a clipped outline filled with hundreds of dry strokes (`gouache`) whose brightness follows the light.
 3. **Fur, hair and beards are individual strokes** (`fur`), drawn bottom to top, with a soft uneven silhouette. This is the signature.
-4. **No black outlines.** Edges come from value change and a thin warm rim on the lamp side (`rim`, `taper`).
+4. **Volume and shadow on everything.** Each object goes through `part`: warm toward the lamp, plum away from it, a cast shadow on its neighbour, a contact shadow where it touches ground. No black outlines.
 5. **Soft curves only.** Every outline goes through `smooth`; every line swells and thins through `taper`.
 6. **Depth in layers.** Far things are paler, cooler, blurrier and move less. Close-ups blur the room behind (`dof`).
 7. **Faces are restrained.** Heavy lids, small mouths, worried inner brows. Emotion is one brow and a look, not a big shape.
-8. **Something always breathes.** Breath, tiny eye darts, blinks, rain, lamp flicker, a 1% camera push. No frame is dead, but nothing bounces.
+8. **Movement has weight and order.** Eyes first, then lids, then head, then cloth. Heads settle, fur arrives late, people breathe in before they speak. Nothing bounces for fun.
 9. **Cutaways are a different material:** ink and gouache on paper, typewriter labels, one red accent, one dry joke.
-10. **Finish every frame the same way:** lamp bloom, vignette, fine grain. The engine does this.
+10. **Finish every frame the same way:** bloom, vignette, colour grade, fine grain. The engine does this.
 
-Exact colours, brush settings and lens choices: `references/look.md`.
+## Which guide to read
+
+| Doing | Read |
+|---|---|
+| Anything, first time | `references/look.md` |
+| Lighting, volume, shadows | `references/shading.md` |
+| Palettes, mood, colour script | `references/colour.md` |
+| Faces, hands, hair, cloth | `references/features.md` |
+| Sets, props, weather, composition | `references/scenes.md` |
+| Movement, weight, camera | `references/motion.md` |
+| Building new characters and sets in code | `references/drawing.md` |
+| Directing and cutting | `references/acting.md` |
+| Voices, lip-sync, mix | `references/voice-and-sound.md` |
+
+For a whole film read all of them. `assets/shading-before-after.jpg` shows what the lighting pass adds.
 
 ## What is in the box
 
 | Path | Use |
 |---|---|
 | `scripts/art.py` | Brushes: `gouache`, `fur`, `taper`, `smooth`, `rad`, `lin`, `ramp` |
-| `scripts/engine.py` | `Film`: timing, acting curves, cameras, cached layers, finishing |
+| `scripts/light.py` | `LOOKS`, `part` (volume and cast shadow), `silhouette`, `contact`, `occlude`, `hue_ramp`, grade, bloom |
+| `scripts/engine.py` | `Film`: timing, acting curves with springs and breath, cameras, `layer`, `sway`, finishing |
 | `scripts/render.py` | `info`, `stills`, `video` (parallel, resumable) |
 | `scripts/lips.py` | Voice recordings into lines and mouth shapes |
 | `scripts/sound.py` | `Mix`: voices, room, rain, foley, music, -14 LUFS, subtitles |
-| `library/` | Ready to use: `noura`, `bigfoot`, `keeper` (example new character), `room` (log hut), `world` (forests, paper kit), `inserts` (13 cutaways), `poses` |
+| `library/` | Ready to use: `noura`, `bigfoot`, `keeper` (example new character), `room` (log hut), `world` (forests, paper kit), `inserts` (13 cutaways), `features` (eyes, nose, cheeks), `air` (beam, dust, steam), `poses`. Use the `lit_...` functions in films; the plain ones are unlit paint |
 | `library/example_shotlist.py` | A complete seven-minute film, directed beat by beat (no dialogue included). Older tuple format: read it for acting, not to run |
 | `starter/film.py`, `starter/mix.py` | A working short film. Start from this |
 
@@ -66,7 +81,7 @@ Timing now follows the real performance. Every line should be reported once. Re-
 ```
 python3 $LG_SKILL/scripts/render.py film.py video out.mp4 --audio mix.wav --keep segs
 ```
-About 0.2 s per 1080p frame per core. A seven-minute film takes roughly 17 minutes on two cores, so run long renders in the background. `--keep` lets a stopped render resume, but delete `segs` after changing art, acting or timing, because finished takes are reused.
+About 0.3 s per 1080p frame per core. A seven-minute film takes roughly 25 minutes on two cores, so run long renders in the background. `--keep` lets a stopped render resume, but delete `segs` after changing art, acting or timing, because finished takes are reused.
 
 **9. Check the file, then deliver.** Pull a frame every 10 to 15 seconds and look at them. Confirm duration, loudness (-14 LUFS, peak at or below -1 dB) and that every line appears once. If you can't hear audio, say so and name the moments a person should listen to. Send the MP4 and the SRT.
 
@@ -80,8 +95,12 @@ About 0.2 s per 1080p frame per core. A seven-minute film takes roughly 17 minut
 | Symptom | Cause and fix |
 |---|---|
 | Looks like flat vector art | Missing light function or too few strokes. Pass `light=` and raise `n` |
+| Looks like cut-out stickers | Missing cast, inset or contact shadows. Work through section 4 of `shading.md` |
+| Looks plastic or like buttons | `r` too small or `amt` too high |
+| Highlights go yellow or white | Lower `keycol`, raise key height |
 | Looks cartoonish | Eyes too wide, mouths too open, brows too high. Halve the pose values |
 | Characters feel frozen | Pose never changes across beats, or breath and head movement left out |
+| Fur or cloth looks like jelly | `amp` too high or `hold` too small |
 | Characters twitch | `tau` too low, or a new pose on every line. Change less, hold longer |
 | Head slides off the neck | Rotate about the neck, not the head centre |
 | Straight lids or stick limbs | Too few points; use 4 or more and let `smooth` curve them |

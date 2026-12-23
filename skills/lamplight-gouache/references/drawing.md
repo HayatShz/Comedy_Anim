@@ -14,13 +14,14 @@ Read `library/keeper.py` first. It is a complete person in about fifty lines.
    - Human: call `noura.live(c, p, pal, hair, mole, lips)` with your own skin ramp. Translate, scale or mirror it. If you mirror it, flip `look` and `turn` (see `keeper.live`).
    - Creature: copy `bigfoot.live`. Big soft eyes, heavy brow, small nose detail, wide mouth. Scale eye positions first, then size.
 6. **Hands.** `noura.hand` (poses: rest, point, open, pen) or `bigfoot.hand`. Folded or holding something is easier to believe than free in the air.
-7. **Preview large** with three poses: neutral, worried, speaking. Fix the eyes before anything else.
+7. **Light it.** Wrap every painted piece in `part` and write `lit_body`, `lit_arms`, `lit_head` as in the library. Settings are in `shading.md`; eyes and features in `features.md`.
+8. **Preview large** with three poses: neutral, worried, speaking. Fix the eyes before anything else.
 
-A character who doesn't face the lamp needs their light side changed, or they will look cut out.
+If you mirror a character, check that eye catchlights and the nose shadow still agree with the lamp.
 
 ## Attaching parts
 
-Move the head by rotating about the neck, then offset by turn, nod and breath (`head_move` in the starter). Arms breathe with the chest. A strap, bag or sleeve must be drawn on the same layer as the body part it hangs from, or it will slide through it.
+Move the head by rotating about the neck, then offset by turn, nod, breath and drift (`head_move` in the starter). Arms breathe with the chest. A strap, bag or sleeve must be drawn on the same layer as the body part it hangs from, or it will slide through it.
 
 ## A new set
 

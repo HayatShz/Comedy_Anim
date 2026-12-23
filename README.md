@@ -39,17 +39,21 @@ The method comes from an analysis of Diane Morgan's Philomena Cunk and of interv
 
 # lamplight-gouache
 
-A Claude skill for making 2D animated films that look hand-painted: dry-brush gouache, hair-by-hair fur, one warm lamp against a cold rainy night, and quiet deadpan acting with lip-sync. Everything is drawn in code, with no paid tools.
+A Claude skill for making 2D animated films that look hand-painted: dry-brush gouache, hair-by-hair fur, one warm lamp against a cold rainy night, real volume and cast shadows, and quiet deadpan acting with lip-sync. Everything is drawn in code, with no paid tools.
 
 ![Lamplight Gouache style](skills/lamplight-gouache/assets/style-target.jpg)
 
 | Folder | Covers |
 | --- | --- |
 | `SKILL.md` | Ten style rules, workflow, common failures |
-| `references/` | The look, drawing, acting, voices and sound |
-| `scripts/` | Brushes, animation engine, renderer, lip-sync, sound mix |
+| `references/` | Nine guides: look, shading, colour, features, scenes, motion, drawing, acting, sound |
+| `scripts/` | Brushes, lighting, animation engine, renderer, lip-sync, sound mix |
 | `library/` | Ready-made characters, sets and cutaway drawings |
 | `starter/` | A working short film to copy |
+
+The same paint before and after the lighting pass:
+
+![Before and after shading](skills/lamplight-gouache/assets/shading-before-after.jpg)
 
 **Install:** same steps as above, using the `lamplight-gouache` folder.
 
