@@ -26,7 +26,7 @@ LOOKS = dict(
     grade=((.018,.000,.050),(.045,.008,-.010),.16,1.02,1.0), bloom=.34),
  paper    =dict(key=(500,-300,1600), keycol=(1.03,1.00,.94), reach=9000, amb=(.78,.78,.80), rim=(0,-1), rimcol=(0,0,0), bounce=(0,0,0), shadow='#2a1c14',
     grade=((.012,.006,.000),(.012,.004,-.014),.08,1.0,1.0), bloom=.10),
- memory   =dict(key=(900,100,900), keycol=(1.08,.98,.82), reach=4000, amb=(.72,.66,.72), rim=(.4,-.8), rimcol=(.30,.22,.16), bounce=(.10,.06,.06), shadow='#2b1a2c',
+ memory   =dict(key=(900,100,900), keycol=(.86,.79,.67), reach=4000, amb=(.62,.57,.63), rim=(.4,-.8), rimcol=(.30,.22,.16), bounce=(.10,.06,.06), shadow='#2b1a2c',
     grade=((.040,.022,.040),(.030,.016,-.010),-.04,.86,1.03), bloom=.44),
 )
 NOW = dict(LOOKS['hut_night'], name='hut_night')
